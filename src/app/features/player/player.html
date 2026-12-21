@@ -1,0 +1,93 @@
+@let step = store.step();
+@let state = store.state();
+
+<main>
+  <section class="scene band">
+    <h1>Pieds et main en boîte manuelle</h1>
+
+    <div class="scenarios" role="group" aria-label="Scénario">
+      @for (name of store.scenarioNames; track name) {
+        <button
+          type="button"
+          [attr.aria-pressed]="$index === store.scenarioIndex()"
+          (click)="store.selectScenario($index)"
+        >
+          {{ name }}
+        </button>
+      }
+    </div>
+
+    <div class="caption">
+      <span>Étape {{ store.stepIndex() + 1 }} sur {{ store.timeline().steps.length }}</span>
+      <h2>{{ step.title }}</h2>
+      <p>{{ step.description }}</p>
+    </div>
+
+    <div class="stage">
+      <app-pedals [state]="state" />
+      <app-gear-shift [state]="state" />
+      <app-limb-status [roles]="step.roles" />
+    </div>
+  </section>
+
+  <section class="deck band">
+    <div class="controls">
+      <div>
+        <button type="button" aria-label="Étape précédente" (click)="store.previousStep()">
+          Précédente
+        </button>
+        <button type="button" class="play" (click)="store.togglePlay()">{{ playLabel() }}</button>
+        <button
+          type="button"
+          aria-label="Étape suivante"
+          [disabled]="store.isLastStep()"
+          (click)="store.nextStep()"
+        >
+          Suivante
+        </button>
+      </div>
+      <div role="group" aria-label="Vitesse d'exécution">
+        @for (rate of rates; track rate) {
+          <button
+            type="button"
+            class="rate"
+            [attr.aria-pressed]="rate === store.rate()"
+            (click)="store.rate.set(rate)"
+          >
+            {{ rate | number }}x
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <span
+        ><b>{{ state.speed | number: '1.0-0' }}</b> km/h</span
+      >
+      <span
+        ><b>{{ displayedRpm() | number }}</b> tr/min</span
+      >
+      <span
+        >Moteur et roues : <b>{{ state.link }}</b></span
+      >
+      <div class="sound" role="group" aria-label="Son">
+        <button type="button" [attr.aria-pressed]="engine.enabled()" (click)="store.toggleEngine()">
+          Moteur : {{ engine.enabled() ? 'oui' : 'non' }}
+        </button>
+        <button type="button" [attr.aria-pressed]="speech.enabled()" (click)="store.toggleSpeech()">
+          Voix : {{ speech.enabled() ? 'oui' : 'non' }}
+        </button>
+      </div>
+    </div>
+
+    <p class="notice" role="status">{{ speech.notice() }}</p>
+
+    <app-progress-bar
+      [steps]="store.timeline().steps"
+      [time]="store.time()"
+      [progress]="store.progress()"
+      [label]="'Étape ' + (store.stepIndex() + 1) + ' : ' + step.title"
+      (seek)="store.seek($event)"
+    />
+  </section>
+</main>

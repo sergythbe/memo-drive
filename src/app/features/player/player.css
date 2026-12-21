@@ -1,0 +1,150 @@
+.band {
+  padding-inline: max(16px, calc((100vw - 1120px) / 2));
+}
+
+/* Scène */
+.scene {
+  padding-block: 22px 20px;
+  background: var(--blue);
+  color: #fff;
+}
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.scenarios button {
+  border-color: #ffffff66;
+  color: #fff;
+}
+.scenarios button[aria-pressed='true'] {
+  border-color: #fff;
+  background: #fff;
+  color: #0a2f70;
+}
+.caption {
+  min-height: 112px;
+  margin-bottom: 12px;
+}
+.caption span {
+  color: #d5e3ff;
+}
+.caption p {
+  max-width: 72ch;
+  margin: 4px 0 0;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.8vw, 28px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.stage {
+  display: grid;
+  grid-template: 'pedals gears' 'limbs limbs' / 1.42fr 1fr;
+  gap: 12px;
+}
+app-pedals {
+  grid-area: pedals;
+}
+app-gear-shift {
+  grid-area: gears;
+}
+app-limb-status {
+  grid-area: limbs;
+}
+
+/* Commandes */
+.deck {
+  padding-block: 16px 28px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 22px;
+  padding-block: 4px 14px;
+  background: var(--bg);
+}
+.controls > div,
+.sound {
+  display: flex;
+  gap: 8px;
+}
+.controls .play {
+  min-width: 112px;
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.controls .rate {
+  padding-inline: 10px;
+}
+.dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  margin-bottom: 12px;
+  color: var(--soft);
+}
+.dashboard b {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.sound {
+  margin-left: auto;
+}
+.notice {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.notice:empty {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .caption {
+    min-height: 152px;
+  }
+  .stage {
+    grid-template: 'pedals pedals' 'gears limbs' / 1fr 1fr;
+    gap: 8px;
+  }
+  .deck {
+    display: flex;
+    flex-direction: column;
+  }
+  .controls {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    order: 9;
+    gap: 8px;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .controls > div,
+  .sound {
+    width: 100%;
+  }
+  .controls button,
+  .sound button {
+    flex: 1;
+    padding-inline: 4px;
+  }
+  .sound {
+    margin: 4px 0 0;
+  }
+}

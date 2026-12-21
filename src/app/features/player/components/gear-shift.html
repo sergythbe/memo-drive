@@ -1,0 +1,61 @@
+<svg
+  class="panel"
+  viewBox="0 0 310 312"
+  role="img"
+  aria-label="Levier de vitesses en grille H et main droite"
+>
+  <!-- Volant -->
+  <circle cx="-105" cy="120" r="140" fill="none" stroke="#03183d" stroke-width="24" />
+  <circle cx="-105" cy="120" r="146" fill="none" stroke="#5f82bd" stroke-width="3" />
+
+  <!-- Grille en H -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 92V220M185 92V220M250 92V220M120 156H250" stroke="#03183d" stroke-width="22" />
+    <path d="M120 92V220M185 92V220M250 92V220M120 156H250" stroke="#5f82bd" stroke-width="3" />
+  </g>
+  @for (label of labels; track label.gear) {
+    <text
+      [attr.x]="label.x"
+      [attr.y]="label.y"
+      [attr.fill]="label.gear === state().gear ? 'var(--hand)' : '#a9bfe6'"
+      font-size="30"
+      text-anchor="middle"
+    >
+      {{ label.gear }}
+    </text>
+  }
+
+  <!-- Pommeau -->
+  <g [attr.transform]="knob()">
+    <circle cy="6" r="27" fill="#03183d" />
+    <circle r="26" fill="#fff" stroke="#9db4db" stroke-width="3" />
+    <text y="11" font-size="30" font-weight="800" text-anchor="middle" fill="#0a2350">
+      {{ state().gear }}
+    </text>
+  </g>
+
+  <!-- Main droite -->
+  <g [attr.transform]="hand()" stroke-linecap="round">
+    <path d="M-14 58L-58 190" stroke="#1d3a70" stroke-width="50" />
+    <path
+      d="M-26 6C-34 22 -34 50 -20 64C-6 74 18 70 26 52C32 38 32 20 28 4L16 24C6 34 -8 32 -16 22Z"
+      fill="var(--hand)"
+      stroke="#0a2350"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M-26 28C-36 10 -32 -10 -20 -20M26 26C36 8 32 -12 20 -21"
+      fill="none"
+      stroke="#0a2350"
+      stroke-width="19"
+    />
+    <path
+      d="M-26 28C-36 10 -32 -10 -20 -20M26 26C36 8 32 -12 20 -21"
+      fill="none"
+      stroke="var(--hand)"
+      stroke-width="13"
+    />
+    <path d="M-8 40V56M4 41V57M15 38V52" stroke="#0a2350" stroke-width="2.5" />
+  </g>
+</svg>

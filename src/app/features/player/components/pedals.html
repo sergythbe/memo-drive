@@ -1,0 +1,124 @@
+<svg
+  class="panel"
+  viewBox="0 0 440 312"
+  role="img"
+  aria-label="Les trois pédales et les deux pieds"
+>
+  <path d="M0 0H440V52L0 74Z" fill="#05265c" />
+  <rect x="18" y="86" width="54" height="104" rx="10" fill="#03183d" />
+  <rect x="18" y="80" width="54" height="104" rx="10" fill="#33538c" />
+
+  @for (p of pedals(); track p.channel) {
+    <rect
+      [attr.x]="-p.width / 2"
+      [attr.y]="-p.height / 2"
+      [attr.width]="p.width"
+      [attr.height]="p.height"
+      [attr.transform]="p.shadow"
+      rx="10"
+      fill="#021130"
+      opacity=".65"
+    />
+    <path [attr.d]="p.arm" stroke="#8ea6cf" stroke-width="12" stroke-linecap="round" />
+    <g [attr.transform]="p.transform">
+      <rect
+        [attr.x]="-p.width / 2"
+        [attr.y]="-p.height / 2"
+        [attr.width]="p.width"
+        [attr.height]="p.height"
+        rx="10"
+        fill="#c3d0e8"
+      />
+      <rect
+        [attr.x]="-p.width / 2"
+        [attr.y]="-p.height / 2"
+        [attr.width]="p.width"
+        [attr.height]="p.height"
+        [attr.fill]="p.color"
+        [attr.opacity]="p.pressed > 0.02 ? 0.35 + 0.65 * p.pressed : 0"
+        rx="10"
+      />
+      @for (y of p.grips; track y) {
+        <line
+          [attr.x1]="-p.width / 2 + 10"
+          [attr.x2]="p.width / 2 - 10"
+          [attr.y1]="y"
+          [attr.y2]="y"
+          stroke="#03183d"
+          stroke-opacity=".45"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+      }
+    </g>
+    <rect [attr.x]="p.gaugeX" y="60" width="11" height="130" rx="5" fill="#03183d" />
+    @if (p.channel === 'clutch') {
+      <!-- Zone de patinage -->
+      <rect
+        [attr.x]="p.gaugeX - 3"
+        y="112"
+        width="17"
+        height="26"
+        rx="3"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2"
+      />
+    }
+    <rect
+      [attr.x]="p.gaugeX"
+      y="60"
+      width="11"
+      [attr.height]="p.pressed * 130"
+      rx="5"
+      [attr.fill]="p.color"
+    />
+  }
+
+  <ng-template #shoe let-color="color" let-letter="letter" let-mirror="mirror">
+    <svg:g [attr.transform]="mirror ? 'scale(-1 1)' : null">
+      <path d="M-24 118L-28 260H28L24 118Z" fill="#1d3a70" />
+      <path
+        d="M-6 -44C16 -46 30 -26 30 0C30 26 22 44 23 70C24 100 18 128 0 128C-18 128 -24 100 -23 70C-23 46 -28 24 -28 0C-28 -26 -20 -43 -6 -44Z"
+        fill="#021130"
+        opacity=".45"
+        transform="translate(6 8)"
+      />
+      <path
+        d="M-6 -44C16 -46 30 -26 30 0C30 26 22 44 23 70C24 100 18 128 0 128C-18 128 -24 100 -23 70C-23 46 -28 24 -28 0C-28 -26 -20 -43 -6 -44Z"
+        [attr.fill]="color"
+        stroke="#0a2350"
+        stroke-width="3"
+      />
+      <path d="M-24 -8C-10 -20 14 -20 26 -8" fill="none" stroke="#0a2350" stroke-width="3" />
+      <path
+        d="M-12 38H12M-12 50H12M-12 62H12"
+        stroke="#fff"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+      <ellipse cy="100" rx="15" ry="19" fill="#0a2350" />
+    </svg:g>
+    <svg:text y="22" text-anchor="middle" font-size="24" font-weight="800" fill="#0a2350">
+      {{ letter }}
+    </svg:text>
+  </ng-template>
+
+  <g [attr.transform]="leftFoot()">
+    <ng-container
+      *ngTemplateOutlet="shoe; context: { color: 'var(--left-foot)', letter: 'G', mirror: true }"
+    />
+  </g>
+  <g [attr.transform]="rightFoot()">
+    <ng-container
+      *ngTemplateOutlet="shoe; context: { color: 'var(--right-foot)', letter: 'D', mirror: false }"
+    />
+  </g>
+
+  <g fill="#fff" font-size="18" text-anchor="middle">
+    <rect y="274" width="440" height="38" fill="var(--panel)" />
+    <text x="130" y="298">Embrayage</text>
+    <text x="240" y="298">Frein</text>
+    <text x="350" y="298">Accélérateur</text>
+  </g>
+</svg>
