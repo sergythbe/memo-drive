@@ -551,7 +551,7 @@ export const SCENARIOS: readonly Scenario[] = [
       {
         title: 'Rétrograder en 3e',
         description:
-          'Le levier remonte tout droit, dans la colonne du milieu. Si le trafic freine fort, on peut aussi passer directement de 4e en 2e.',
+          'Le levier remonte tout droit, dans la colonne du milieu. Avec de l'expérience, on peut aussi passer directement de 4e en 2e, une fois la vitesse assez basse.',
         speech: 'Je rétrograde en troisième.',
         duration: 0.8,
         roles: {
