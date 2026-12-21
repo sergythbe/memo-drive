@@ -25,6 +25,46 @@
     </text>
   }
 
+  <!-- Frein à main et son témoin -->
+  <g stroke-linecap="round">
+    <line
+      x1="22"
+      y1="292"
+      [attr.x2]="handbrakeTip().x"
+      [attr.y2]="handbrakeTip().y"
+      stroke="#03183d"
+      stroke-width="20"
+    />
+    <line
+      x1="22"
+      y1="292"
+      [attr.x2]="handbrakeTip().x"
+      [attr.y2]="handbrakeTip().y"
+      stroke="#a9bfe6"
+      stroke-width="11"
+    />
+    <circle cx="22" cy="292" r="11" fill="#5f82bd" />
+  </g>
+  <g [attr.opacity]="state().handbrake > 0.5 ? 1 : 0.35">
+    <circle
+      cx="285"
+      cy="280"
+      r="15"
+      stroke="var(--right-foot)"
+      stroke-width="3"
+      [attr.fill]="state().handbrake > 0.5 ? 'var(--right-foot)' : 'none'"
+    />
+    <text
+      x="285"
+      y="287"
+      font-size="20"
+      text-anchor="middle"
+      [attr.fill]="state().handbrake > 0.5 ? '#0a2350' : 'var(--right-foot)'"
+    >
+      P
+    </text>
+  </g>
+
   <!-- Pommeau -->
   <g [attr.transform]="knob()">
     <circle cy="6" r="27" fill="#03183d" />

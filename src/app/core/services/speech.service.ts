@@ -27,14 +27,14 @@ export class SpeechService {
     if (!this.enabled() || this.unavailable) return;
     this.stop();
     if (!this.synth) {
-      this.fail("La voix n'est pas disponible dans ce navigateur. Essayez Chrome, Edge ou Safari.");
+      this.fail("La voix n'est pas disponible dans ce navigateur. Essaie Chrome, Edge ou Safari.");
       return;
     }
     const voices = this.synth.getVoices();
     const french = voices.filter((v) => /^fr/i.test(v.lang));
     if (voices.length && !french.length) {
       this.fail(
-        "Aucune voix française n'est installée sur cet appareil. Ajoutez-en une dans ses réglages de synthèse vocale.",
+        "Aucune voix française n'est installée sur cet appareil. Ajoute-en une dans ses réglages de synthèse vocale.",
       );
       return;
     }
@@ -51,9 +51,7 @@ export class SpeechService {
     let started = false;
     const onFailure = () => {
       if (this.current === utterance) {
-        this.fail(
-          "La voix n'a pas pu démarrer. Désactivez puis réactivez « Voix » pour réessayer.",
-        );
+        this.fail("La voix n'a pas pu démarrer. Désactive puis réactive « Voix » pour réessayer.");
       }
     };
     utterance.onstart = () => (started = true);

@@ -14,15 +14,21 @@ export interface Channels {
   leverX: number;
   /** Rangée de la grille : -1 (haut), 0 (point mort), 1 (bas) */
   leverY: number;
-  /** km/h */
+  /** Frein à main : 0 = desserré, 1 = serré */
+  handbrake: number;
+  /** 1 = main sur le frein à main (prioritaire sur `hand`) */
+  handbrakeHand: number;
+  /** km/h, négatif en marche arrière */
   speed: number;
+  /** Vitesse du véhicule qui précède, en km/h */
+  leadSpeed: number;
   /** Régime (tr/min) quand le moteur est séparé des roues */
   freeRpm: number;
 }
 
 export type Channel = keyof Channels;
 export type Gear = '1' | '2' | '3' | '4' | '5' | 'R' | 'N';
-export type ClutchLink = 'séparés' | 'patinage' | 'solidaires' | 'point mort';
+export type ClutchLink = 'séparés' | 'patinage' | 'solidaires' | 'point mort' | 'moteur arrêté';
 export type Limb = 'leftFoot' | 'rightFoot' | 'hand';
 
 /** Amène une grandeur à `value`, entre deux fractions (0 à 1) de la durée de l'étape. */
@@ -48,9 +54,21 @@ export interface Step {
   moves: Partial<Record<Channel, Move[]>>;
 }
 
+/** Vue de côté de la route, pour les scénarios où elle aide à comprendre. */
+export interface Road {
+  /** Pente en % */
+  slope: number;
+  /** Distance de départ avec le véhicule qui précède, en mètres */
+  leadGap?: number;
+}
+
 export interface Scenario {
   name: string;
-  initial: Channels;
+  road?: Road;
+  /** Le moteur cale pendant ce scénario */
+  stalls?: boolean;
+  /** Les grandeurs absentes valent 0 */
+  initial: Partial<Channels>;
   steps: Step[];
 }
 
@@ -59,4 +77,10 @@ export interface DrivingState extends Channels {
   gear: Gear;
   rpm: number;
   link: ClutchLink;
+  /** Distance parcourue depuis le début, en mètres */
+  distance: number;
+  /** Feux de freinage du véhicule qui précède */
+  leadBraking: boolean;
+  /** Distance avec le véhicule qui précède, en mètres */
+  leadGap?: number;
 }

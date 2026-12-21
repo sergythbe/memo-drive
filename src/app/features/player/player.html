@@ -5,23 +5,32 @@
   <section class="scene band">
     <h1>Pieds et main en boîte manuelle</h1>
 
-    <div class="scenarios" role="group" aria-label="Scénario">
-      @for (name of store.scenarioNames; track name) {
-        <button
-          type="button"
-          [attr.aria-pressed]="$index === store.scenarioIndex()"
-          (click)="store.selectScenario($index)"
-        >
-          {{ name }}
-        </button>
+    <nav aria-label="Scénarios">
+      @for (group of store.groups; track group.name) {
+        <div class="scenarios" role="group" [attr.aria-label]="group.name">
+          <span>{{ group.name }}</span>
+          @for (item of group.scenarios; track item.index) {
+            <button
+              type="button"
+              [attr.aria-pressed]="item.index === store.scenarioIndex()"
+              (click)="store.selectScenario(item.index)"
+            >
+              {{ item.name }}
+            </button>
+          }
+        </div>
       }
-    </div>
+    </nav>
 
     <div class="caption">
       <span>Étape {{ store.stepIndex() + 1 }} sur {{ store.timeline().steps.length }}</span>
       <h2>{{ step.title }}</h2>
       <p>{{ step.description }}</p>
     </div>
+
+    @if (store.timeline().road; as road) {
+      <app-road-view [state]="state" [road]="road" />
+    }
 
     <div class="stage">
       <app-pedals [state]="state" />
@@ -62,7 +71,7 @@
 
     <div class="dashboard">
       <span
-        ><b>{{ state.speed | number: '1.0-0' }}</b> km/h</span
+        ><b>{{ displayedSpeed() }}</b> km/h</span
       >
       <span
         ><b>{{ displayedRpm() | number }}</b> tr/min</span
@@ -70,6 +79,11 @@
       <span
         >Moteur et roues : <b>{{ state.link }}</b></span
       >
+      @if (store.timeline().usesHandbrake) {
+        <span
+          >Frein à main : <b>{{ state.handbrake > 0.5 ? 'serré' : 'desserré' }}</b></span
+        >
+      }
       <div class="sound" role="group" aria-label="Son">
         <button type="button" [attr.aria-pressed]="engine.enabled()" (click)="store.toggleEngine()">
           Moteur : {{ engine.enabled() ? 'oui' : 'non' }}

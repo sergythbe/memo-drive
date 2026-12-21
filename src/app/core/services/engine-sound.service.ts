@@ -89,8 +89,9 @@ class EngineSynth {
     this.glide(this.cylindersGain.gain, 0.13 + gas * 0.24 + rpm / 40000);
     this.glide(this.intakeGain.gain, 0.03 + gas * 0.12);
     this.glide(this.intakePulse.gain, 0.03 + gas * 0.12);
-    this.glide(this.roadGain.gain, (speed / 50) * 0.16);
-    this.glide(this.master.gain, volume, 0.07);
+    this.glide(this.roadGain.gain, (Math.abs(speed) / 50) * 0.16);
+    // Silence moteur coupé, volume réduit pendant que le démarreur tourne
+    this.glide(this.master.gain, volume * Math.min(1, rpm / 500), 0.07);
     if (this.lastGear && gear !== this.lastGear) this.clunk(gear === 'N');
     this.lastGear = gear;
   }

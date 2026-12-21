@@ -24,7 +24,35 @@ describe.each(SCENARIOS)('simulation : $name', (scenario) => {
     expect(frames.every((f) => f.gas < 0.02 || f.rightFoot > 0.98)).toBe(true);
   });
 
-  it('garde un régime continu et ne cale jamais', () => {
+  it('garde la main au volant quand le texte le dit', () => {
+    for (const step of timeline.steps.filter((s) => s.roles.hand.text === 'Au volant')) {
+      const during = frames.filter((_, i) => i * FRAME > step.start && i * FRAME < step.end);
+      expect(
+        during.every((f) => f.hand < 0.02 && f.handbrakeHand < 0.02),
+        step.title,
+      ).toBe(true);
+    }
+  });
+
+  it('ne touche au frein à main que main dessus', () => {
+    const moving = frames.filter((f, i) => i && f.handbrake !== frames[i - 1].handbrake);
+    expect(moving.every((f) => f.handbrakeHand > 0.98)).toBe(true);
+  });
+
+  it('ne recule pas dans une pente et ne touche pas le véhicule qui précède', () => {
+    if (scenario.road?.slope) expect(frames.every((f) => f.speed >= 0)).toBe(true);
+    expect(frames.every((f) => (f.leadGap ?? Infinity) > 2)).toBe(true);
+  });
+
+  it('ne retient la voiture dans une pente que par un frein ou le patinage', () => {
+    if (!scenario.road?.slope) return;
+    const stopped = frames.filter((f) => f.speed === 0);
+    expect(stopped.every((f) => f.handbrake > 0.9 || f.brake > 0.2 || f.link === 'patinage')).toBe(
+      true,
+    );
+  });
+
+  it.skipIf(scenario.stalls)('garde un régime continu et ne cale jamais', () => {
     const jumps = frames.slice(1).map((f, i) => Math.abs(f.rpm - frames[i].rpm));
     expect(Math.max(...jumps)).toBeLessThan(60);
     expect(Math.min(...frames.map((f) => f.rpm))).toBeGreaterThan(750);
@@ -38,7 +66,18 @@ describe('enchaînement des rapports', () => {
   };
 
   it('termine chaque scénario sur le bon rapport', () => {
-    expect([0, 1, 2, 3].map(lastGear)).toEqual(['1', '3', 'N', '4']);
+    expect(SCENARIOS.map((_, i) => lastGear(i))).toEqual([
+      '1',
+      '3',
+      'N',
+      '4',
+      '1',
+      '1',
+      'N',
+      'N',
+      'N',
+      '1',
+    ]);
   });
 
   it("ralentit en 2e sur environ 150 m, sans jamais s'arrêter", () => {

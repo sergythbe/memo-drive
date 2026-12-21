@@ -15,11 +15,28 @@ h1 {
   line-height: 1.05;
   text-wrap: balance;
 }
+nav {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
 .scenarios {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
+  padding-left: 92px;
+}
+.scenarios span {
+  position: absolute;
+  top: 11px;
+  left: 0;
+  color: #d5e3ff;
+}
+app-road-view {
+  display: block;
+  margin-bottom: 12px;
 }
 .scenarios button {
   border-color: #ffffff66;
@@ -115,6 +132,20 @@ app-limb-status {
 }
 
 @media (max-width: 600px) {
+  /* Une ligne par groupe, à faire défiler du doigt */
+  .scenarios {
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding: 4px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .scenarios > * {
+    flex: none;
+  }
+  .scenarios span {
+    position: static;
+  }
   .caption {
     min-height: 152px;
   }

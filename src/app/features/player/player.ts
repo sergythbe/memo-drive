@@ -6,11 +6,12 @@ import { GearShift } from './components/gear-shift';
 import { LimbStatus } from './components/limb-status';
 import { Pedals } from './components/pedals';
 import { ProgressBar } from './components/progress-bar';
+import { RoadView } from './components/road-view';
 import { PLAYBACK_RATES, PlayerStore } from './player.store';
 
 @Component({
   selector: 'app-player',
-  imports: [DecimalPipe, GearShift, LimbStatus, Pedals, ProgressBar],
+  imports: [DecimalPipe, GearShift, LimbStatus, Pedals, ProgressBar, RoadView],
   providers: [PlayerStore],
   templateUrl: './player.html',
   styleUrl: './player.css',
@@ -29,6 +30,9 @@ export class Player {
     if (this.store.playing()) return 'Pause';
     return this.store.finished() ? 'Rejouer' : 'Lecture';
   });
+  protected readonly displayedSpeed = computed(() =>
+    Math.round(Math.abs(this.store.state().speed)),
+  );
   protected readonly displayedRpm = computed(() => Math.round(this.store.state().rpm / 50) * 50);
 
   protected onKeydown(event: KeyboardEvent): void {

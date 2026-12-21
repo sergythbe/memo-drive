@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
-import { SCENARIOS } from '../../core/data/scenarios';
+import { SCENARIO_GROUPS, SCENARIOS } from '../../core/data/scenarios';
 import { EngineSoundService } from '../../core/services/engine-sound.service';
 import { SpeechService } from '../../core/services/speech.service';
 import { buildTimeline, clamp, stateAt } from '../../core/simulation/simulation';
@@ -18,7 +18,10 @@ export class PlayerStore implements OnDestroy {
   private readonly speech = inject(SpeechService);
   private readonly timelines = SCENARIOS.map(buildTimeline);
 
-  readonly scenarioNames = SCENARIOS.map((s) => s.name);
+  readonly groups = SCENARIO_GROUPS.map((group) => ({
+    name: group.name,
+    scenarios: group.scenarios.map((s) => ({ name: s.name, index: SCENARIOS.indexOf(s) })),
+  }));
   readonly scenarioIndex = signal(0);
   readonly time = signal(0);
   readonly rate = signal<PlaybackRate>(0.5);

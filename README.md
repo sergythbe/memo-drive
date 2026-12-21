@@ -4,8 +4,9 @@ Lecteur interactif pour mémoriser l'enchaînement des gestes en boîte de vites
 
 ## Fonctionnalités
 
-- Quatre scénarios : démarrage, accélération de la 1re à la 3e, décélération et arrêt, ralentissement en circulation puis reprise jusqu'en 4e
-- Pédales, pieds, main et grille en H animés de façon synchronisée
+- Quatre scénarios de base : démarrage, accélération de la 1re à la 3e, décélération et arrêt, ralentissement puis reprise jusqu'en 4e
+- Six situations : côte avec frein à main, côte avec frein au pied, freinage d'urgence, bouchon, marche arrière, redémarrage après un calage
+- Pédales, pieds, main, grille en H et frein à main animés de façon synchronisée, avec une vue de la route quand elle aide
 - Lecture, pause, étape par étape, barre de progression, vitesses de 0,25x à 1x
 - Son du moteur synthétisé selon le régime affiché
 - Voix française qui annonce chaque geste
@@ -39,12 +40,12 @@ src/app/
 └── features/player/
     ├── player.store.ts   état du lecteur (signals)
     ├── player.*          page
-    └── components/       pédales, levier, rôles, barre de progression
+    └── components/       pédales, levier, route, rôles, barre de progression
 ```
 
 L'affichage se déduit entièrement du scénario et de l'instant courant : `stateAt(timeline, time)`. On peut donc avancer, reculer ou ralentir sans gérer d'état intermédiaire.
 
-Pour ajouter un scénario, il suffit de compléter `core/data/scenarios.ts`. Les tests vérifient alors que le levier ne bouge qu'embrayage enfoncé et que le moteur ne cale pas.
+Pour ajouter un scénario, il suffit de compléter `core/data/basics.ts` ou `core/data/situations.ts`. Les tests vérifient alors que le levier ne bouge qu'embrayage enfoncé et que le moteur ne cale pas.
 
 ## Limite
 

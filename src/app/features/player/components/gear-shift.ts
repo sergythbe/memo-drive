@@ -6,6 +6,7 @@ const COLUMNS = [120, 185, 250];
 const NEUTRAL_Y = 156;
 const THROW = 64;
 const WHEEL = { x: 34, y: 120 };
+const HANDBRAKE = { x: 22, y: 292, length: 72, releasedAngle: 8, travel: 42 };
 
 const LABELS: readonly { gear: Gear; x: number; y: number }[] = [
   { gear: '1', x: 120, y: 44 },
@@ -34,6 +35,13 @@ export class GearShift {
     };
   });
 
+  /** Extrémité du frein à main : il se lève quand on le serre. */
+  protected readonly handbrakeTip = computed(() => {
+    const { x, y, length, releasedAngle, travel } = HANDBRAKE;
+    const angle = ((releasedAngle + travel * this.state().handbrake) * Math.PI) / 180;
+    return { x: x + length * Math.cos(angle), y: y - length * Math.sin(angle) };
+  });
+
   protected readonly knob = computed(() => {
     const { x, y } = this.knobPosition();
     return `translate(${x} ${y})`;
@@ -41,7 +49,10 @@ export class GearShift {
 
   protected readonly hand = computed(() => {
     const { x, y } = this.knobPosition();
-    const { hand } = this.state();
-    return `translate(${mix(WHEEL.x, x, hand)} ${mix(WHEEL.y, y, hand)})`;
+    const { hand, handbrakeHand } = this.state();
+    const tip = this.handbrakeTip();
+    const handX = mix(mix(WHEEL.x, x, hand), tip.x, handbrakeHand);
+    const handY = mix(mix(WHEEL.y, y, hand), tip.y, handbrakeHand);
+    return `translate(${handX} ${handY})`;
   });
 }
