@@ -479,4 +479,361 @@ export const SCENARIOS: readonly Scenario[] = [
       },
     ],
   },
+  {
+    name: 'Ralentissement et reprise',
+    initial: {
+      clutch: 0,
+      brake: 0,
+      gas: 0.25,
+      leftFoot: 0,
+      rightFoot: 1,
+      hand: 0,
+      leverX: 1,
+      leverY: 1,
+      speed: 65,
+      freeRpm: 2340,
+    },
+    steps: [
+      {
+        title: 'Anticiper et lever le pied',
+        description:
+          "Ralentissement repéré à 150 m environ. Coup d'œil au rétroviseur, puis le pied droit quitte les gaz et se place au-dessus du frein. Le moteur retient déjà la voiture.",
+        speech: "Ça ralentit devant, je lâche l'accélérateur.",
+        duration: 1.5,
+        roles: {
+          leftFoot: passive('Sur le repose-pied'),
+          rightFoot: active('Des gaz au frein'),
+          hand: passive('Au volant'),
+        },
+        moves: {
+          gas: [{ from: 0, to: 0.35, value: 0 }],
+          rightFoot: [{ from: 0.4, to: 0.85, value: 0 }],
+          speed: [{ from: 0.2, to: 1, value: 60 }],
+        },
+      },
+      {
+        title: 'Freiner tôt, embrayage relâché',
+        description:
+          'Un freinage léger et étalé prévient les conducteurs qui suivent. On reste en 4e tant que le régime est suffisant.',
+        speech: 'Je freine en douceur, sans débrayer.',
+        duration: 2.4,
+        roles: {
+          leftFoot: passive('Se prépare'),
+          rightFoot: active('Freine progressivement'),
+          hand: passive('Se prépare'),
+        },
+        moves: {
+          brake: [{ from: 0, to: 0.4, value: 0.38 }],
+          speed: [{ from: 0.1, to: 1, value: 42 }],
+          leftFoot: [{ from: 0.7, to: 1, value: 1 }],
+          hand: [{ from: 0.7, to: 1, value: 1 }],
+          freeRpm: [{ from: 0, to: 1, value: 1500 }],
+        },
+      },
+      {
+        title: 'Débrayer en 4e',
+        description:
+          'Vers 1 500 tr/min, le pied gauche va au plancher. Le pied droit garde un frein léger.',
+        speech: 'Je débraye.',
+        duration: 0.9,
+        roles: {
+          leftFoot: active('Enfonce à fond'),
+          rightFoot: passive('Allège le frein'),
+          hand: passive('Posée sur le levier'),
+        },
+        moves: {
+          clutch: [{ from: 0.05, to: 0.85, value: 1 }],
+          brake: [{ from: 0, to: 0.6, value: 0.18 }],
+          speed: [{ from: 0, to: 1, value: 40 }],
+          freeRpm: [{ from: 0.2, to: 1, value: 1250 }],
+        },
+      },
+      {
+        title: 'Rétrograder en 3e',
+        description:
+          'Le levier remonte tout droit, dans la colonne du milieu. Si le trafic freine fort, on peut aussi passer directement de 4e en 2e.',
+        speech: 'Je rétrograde en troisième.',
+        duration: 0.8,
+        roles: {
+          leftFoot: passive('Reste au plancher'),
+          rightFoot: passive('Frein léger'),
+          hand: active('4e vers 3e'),
+        },
+        moves: {
+          leverY: [{ from: 0.1, to: 0.8, value: -1 }],
+          speed: [{ from: 0, to: 1, value: 39 }],
+        },
+      },
+      {
+        title: "Relâcher l'embrayage en 3e",
+        description:
+          "Le régime remonte : le pied gauche accompagne lentement pour éviter l'à-coup, puis reste prêt.",
+        speech: "J'embraye en douceur.",
+        duration: 1.4,
+        roles: {
+          leftFoot: active('Relâche en douceur'),
+          rightFoot: passive('Frein léger'),
+          hand: passive('Reste sur le levier'),
+        },
+        moves: {
+          clutch: [{ from: 0, to: 0.85, value: 0 }],
+          speed: [{ from: 0, to: 1, value: 37 }],
+        },
+      },
+      {
+        title: 'Continuer à freiner en 3e',
+        description:
+          "L'écart avec la voiture de devant se réduit. Le frein fait le travail, le régime redescend.",
+        speech: 'Je continue de freiner.',
+        duration: 1.7,
+        roles: {
+          leftFoot: passive('Prêt, sans appuyer'),
+          rightFoot: active('Freine'),
+          hand: passive('Reste sur le levier'),
+        },
+        moves: {
+          brake: [{ from: 0, to: 0.4, value: 0.4 }],
+          speed: [{ from: 0, to: 1, value: 24 }],
+          freeRpm: [{ from: 0, to: 1, value: 1150 }],
+        },
+      },
+      {
+        title: 'Débrayer en 3e',
+        description:
+          'Le régime approche 1 100 tr/min : embrayage au plancher avant que le moteur ne peine.',
+        speech: 'Je débraye.',
+        duration: 0.9,
+        roles: {
+          leftFoot: active('Enfonce à fond'),
+          rightFoot: passive('Allège le frein'),
+          hand: passive('Posée sur le levier'),
+        },
+        moves: {
+          clutch: [{ from: 0.05, to: 0.85, value: 1 }],
+          brake: [{ from: 0, to: 0.6, value: 0.15 }],
+          speed: [{ from: 0, to: 1, value: 23 }],
+          freeRpm: [{ from: 0.2, to: 1, value: 1050 }],
+        },
+      },
+      {
+        title: 'Rétrograder en 2e',
+        description:
+          'Point mort, levier tiré vers la gauche, puis vers le bas. La 2e est le bon rapport pour rouler au pas du trafic, et pour repartir.',
+        speech: 'Je rétrograde en deuxième.',
+        duration: 1,
+        roles: {
+          leftFoot: passive('Reste au plancher'),
+          rightFoot: passive('Frein léger'),
+          hand: active('3e vers 2e'),
+        },
+        moves: {
+          leverY: [
+            { from: 0.05, to: 0.35, value: 0 },
+            { from: 0.6, to: 0.9, value: 1 },
+          ],
+          leverX: [{ from: 0.35, to: 0.6, value: 0 }],
+          speed: [{ from: 0, to: 1, value: 22 }],
+        },
+      },
+      {
+        title: "Relâcher l'embrayage en 2e",
+        description:
+          'Remontée lente du pied gauche. La voiture roule doucement, moteur relié aux roues : elle peut réaccélérer tout de suite.',
+        speech: "J'embraye en douceur.",
+        duration: 1.5,
+        roles: {
+          leftFoot: active('Relâche, puis repose-pied'),
+          rightFoot: passive('Frein léger'),
+          hand: passive('Revient au volant'),
+        },
+        moves: {
+          clutch: [{ from: 0, to: 0.7, value: 0 }],
+          speed: [{ from: 0, to: 1, value: 20 }],
+          hand: [{ from: 0.2, to: 0.6, value: 0 }],
+          leftFoot: [{ from: 0.75, to: 1, value: 0 }],
+        },
+      },
+      {
+        title: 'La voie se libère',
+        description:
+          "Pas besoin de s'arrêter. Le pied droit quitte le frein et revient effleurer l'accélérateur, une fois la distance de sécurité retrouvée.",
+        speech: 'Ça se dégage, je quitte le frein.',
+        duration: 1.6,
+        roles: {
+          leftFoot: passive('Sur le repose-pied'),
+          rightFoot: active('Du frein aux gaz'),
+          hand: passive('Au volant'),
+        },
+        moves: {
+          brake: [{ from: 0, to: 0.25, value: 0 }],
+          rightFoot: [{ from: 0.3, to: 0.6, value: 1 }],
+          gas: [{ from: 0.65, to: 1, value: 0.15 }],
+          speed: [{ from: 0, to: 1, value: 18 }],
+        },
+      },
+      {
+        title: 'Reprendre les gaz en 2e',
+        description:
+          'La pression augmente petit à petit, sans à-coup. Vers 2 700 tr/min, le pied gauche et la main se préparent.',
+        speech: 'Je remets les gaz progressivement.',
+        duration: 2.6,
+        roles: {
+          leftFoot: passive('Se prépare'),
+          rightFoot: active('Accélère progressivement'),
+          hand: passive('Se prépare'),
+        },
+        moves: {
+          gas: [{ from: 0, to: 0.6, value: 0.5 }],
+          speed: [{ from: 0, to: 1, value: 38 }],
+          leftFoot: [{ from: 0.7, to: 1, value: 1 }],
+          hand: [{ from: 0.72, to: 1, value: 1 }],
+          freeRpm: [{ from: 0, to: 1, value: 2700 }],
+        },
+      },
+      {
+        title: 'Lâcher les gaz et débrayer',
+        description:
+          'Les deux pieds se croisent : le droit remonte, le gauche descend au plancher.',
+        speech: 'Je lâche les gaz et je débraye.',
+        duration: 0.8,
+        roles: {
+          leftFoot: active('Enfonce à fond'),
+          rightFoot: active('Lâche les gaz'),
+          hand: passive('Posée sur le levier'),
+        },
+        moves: {
+          gas: [{ from: 0, to: 0.6, value: 0 }],
+          clutch: [{ from: 0.1, to: 0.9, value: 1 }],
+          freeRpm: [{ from: 0.3, to: 1, value: 2300 }],
+        },
+      },
+      {
+        title: 'Passer la 3e',
+        description: 'Point mort, retour au centre, puis vers le haut.',
+        speech: 'Je passe la troisième.',
+        duration: 1,
+        roles: {
+          leftFoot: passive('Reste au plancher'),
+          rightFoot: passive('Gaz lâchés'),
+          hand: active('2e vers 3e'),
+        },
+        moves: {
+          leverY: [
+            { from: 0.05, to: 0.35, value: 0 },
+            { from: 0.6, to: 0.9, value: -1 },
+          ],
+          leverX: [{ from: 0.35, to: 0.6, value: 1 }],
+          freeRpm: [{ from: 0, to: 1, value: 1850 }],
+          speed: [{ from: 0, to: 1, value: 37.5 }],
+        },
+      },
+      {
+        title: 'Embrayer et reprendre les gaz',
+        description: "L'embrayage remonte pendant que les gaz reviennent.",
+        speech: "J'embraye et je reprends les gaz.",
+        duration: 1.4,
+        roles: {
+          leftFoot: active('Relâche en douceur'),
+          rightFoot: active('Reprend les gaz'),
+          hand: passive('Revient au volant'),
+        },
+        moves: {
+          clutch: [{ from: 0, to: 0.7, value: 0 }],
+          gas: [{ from: 0.25, to: 0.85, value: 0.35 }],
+          speed: [{ from: 0.3, to: 1, value: 41 }],
+          hand: [{ from: 0.3, to: 0.75, value: 0 }],
+          leftFoot: [{ from: 0.78, to: 1, value: 0 }],
+        },
+      },
+      {
+        title: 'Accélérer en 3e',
+        description:
+          'La circulation est redevenue fluide. On laisse monter le régime avant le dernier passage.',
+        speech: "J'accélère en troisième.",
+        duration: 2.4,
+        roles: {
+          leftFoot: passive('Se prépare'),
+          rightFoot: active('Accélère'),
+          hand: passive('Se prépare'),
+        },
+        moves: {
+          gas: [{ from: 0, to: 0.3, value: 0.5 }],
+          speed: [{ from: 0, to: 1, value: 56 }],
+          leftFoot: [{ from: 0.7, to: 1, value: 1 }],
+          hand: [{ from: 0.72, to: 1, value: 1 }],
+          freeRpm: [{ from: 0, to: 1, value: 2700 }],
+        },
+      },
+      {
+        title: 'Lâcher les gaz et débrayer',
+        description:
+          "Toujours le même croisement. Le levier attend que l'embrayage soit au plancher.",
+        speech: 'Je lâche les gaz et je débraye.',
+        duration: 0.8,
+        roles: {
+          leftFoot: active('Enfonce à fond'),
+          rightFoot: active('Lâche les gaz'),
+          hand: passive('Posée sur le levier'),
+        },
+        moves: {
+          gas: [{ from: 0, to: 0.6, value: 0 }],
+          clutch: [{ from: 0.1, to: 0.9, value: 1 }],
+          freeRpm: [{ from: 0.3, to: 1, value: 2350 }],
+        },
+      },
+      {
+        title: 'Passer la 4e',
+        description: 'Le levier descend tout droit, dans la colonne du milieu.',
+        speech: 'Je passe la quatrième.',
+        duration: 0.8,
+        roles: {
+          leftFoot: passive('Reste au plancher'),
+          rightFoot: passive('Gaz lâchés'),
+          hand: active('3e vers 4e'),
+        },
+        moves: {
+          leverY: [{ from: 0.1, to: 0.8, value: 1 }],
+          freeRpm: [{ from: 0, to: 1, value: 2050 }],
+          speed: [{ from: 0, to: 1, value: 55.5 }],
+        },
+      },
+      {
+        title: 'Embrayer et reprendre les gaz',
+        description:
+          'Les pieds se croisent une dernière fois, puis le pied gauche retourne au repos.',
+        speech: "J'embraye et je reprends les gaz.",
+        duration: 1.4,
+        roles: {
+          leftFoot: active('Relâche en douceur'),
+          rightFoot: active('Reprend les gaz'),
+          hand: passive('Revient au volant'),
+        },
+        moves: {
+          clutch: [{ from: 0, to: 0.65, value: 0 }],
+          gas: [{ from: 0.25, to: 0.85, value: 0.35 }],
+          speed: [{ from: 0.3, to: 1, value: 58 }],
+          hand: [{ from: 0.3, to: 0.75, value: 0 }],
+          leftFoot: [{ from: 0.75, to: 1, value: 0 }],
+        },
+      },
+      {
+        title: 'Rouler en 4e',
+        description: 'La vitesse de départ est retrouvée, sans arrêt et sans à-coup.',
+        speech: 'Je roule en quatrième.',
+        duration: 1.8,
+        roles: {
+          leftFoot: passive('Sur le repose-pied'),
+          rightFoot: active('Accélère, puis stabilise'),
+          hand: passive('Au volant'),
+        },
+        moves: {
+          speed: [{ from: 0, to: 1, value: 65 }],
+          gas: [
+            { from: 0, to: 0.4, value: 0.42 },
+            { from: 0.6, to: 1, value: 0.25 },
+          ],
+        },
+      },
+    ],
+  },
 ];

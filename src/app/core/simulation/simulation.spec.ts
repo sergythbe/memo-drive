@@ -37,7 +37,23 @@ describe('enchaînement des rapports', () => {
     return stateAt(timeline, timeline.duration).gear;
   };
 
-  it('termine en 1re, en 3e, puis au point mort', () => {
-    expect([0, 1, 2].map(lastGear)).toEqual(['1', '3', 'N']);
+  it('termine chaque scénario sur le bon rapport', () => {
+    expect([0, 1, 2, 3].map(lastGear)).toEqual(['1', '3', 'N', '4']);
+  });
+
+  it("ralentit en 2e sur environ 150 m, sans jamais s'arrêter", () => {
+    const timeline = buildTimeline(SCENARIOS[3]);
+    let distance = 0;
+    let slowest = Infinity;
+    const reprise = timeline.steps.findIndex((s) => s.title === 'La voie se libère');
+    for (let t = 0; t < timeline.duration; t += FRAME) {
+      const { speed } = stateAt(timeline, t);
+      slowest = Math.min(slowest, speed);
+      if (t < timeline.steps[reprise].start) distance += (speed / 3.6) * FRAME;
+    }
+    expect(slowest).toBeGreaterThan(15);
+    expect(stateAt(timeline, timeline.steps[reprise].start).gear).toBe('2');
+    expect(distance).toBeGreaterThan(110);
+    expect(distance).toBeLessThan(150);
   });
 });

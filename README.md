@@ -4,7 +4,7 @@ Lecteur interactif pour mémoriser l'enchaînement des gestes en boîte de vites
 
 ## Fonctionnalités
 
-- Trois scénarios : démarrage, accélération de la 1re à la 3e, décélération et arrêt
+- Quatre scénarios : démarrage, accélération de la 1re à la 3e, décélération et arrêt, ralentissement en circulation puis reprise jusqu'en 4e
 - Pédales, pieds, main et grille en H animés de façon synchronisée
 - Lecture, pause, étape par étape, barre de progression, vitesses de 0,25x à 1x
 - Son du moteur synthétisé selon le régime affiché
@@ -33,7 +33,7 @@ npm run build
 src/app/
 ├── core/
 │   ├── models/       types du domaine
-│   ├── data/         les trois scénarios, décrits en données
+│   ├── data/         les scénarios, décrits en données
 │   ├── simulation/   calcul de l'état à un instant donné (fonctions pures, testées)
 │   └── services/     son du moteur et voix
 └── features/player/
